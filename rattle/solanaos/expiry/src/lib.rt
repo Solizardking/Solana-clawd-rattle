@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+// Signed nanosecond timestamps are supplied by the host. No clocks or tokens.
+#[total]
+pub fn is_expired(has_expiry: bool, expiry: i64, now: i64) -> bool
+    ensures unset_is_valid { has_expiry ≡ false → result ≡ false }
+    ensures strict_boundary { has_expiry ≡ true → expiry ≡ now → result ≡ false }
+    ensures past_is_expired { has_expiry ≡ true → expiry <ℤ now → result ≡ true }
+    ensures future_is_valid { now ≤ℤ expiry → result ≡ false }
+{
+    if !has_expiry {
+        false
+    } else if expiry < now {
+        true
+    } else {
+        false
+    }
+}
