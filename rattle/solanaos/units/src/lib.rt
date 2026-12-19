@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// Native-token arithmetic only. Text formatting and parsing remain in the SDK.
+#[total]
+pub fn split_lamports(amount: u64) -> (u64, u64)
+    ensures whole { result.0 ≡ amount / 1000000000 }
+    ensures fractional { result.1 ≡ amount % 1000000000 }
+    ensures bounded { result.1 < 1000000000 }
+{
+    (amount / 1000000000, amount % 1000000000)
+}
