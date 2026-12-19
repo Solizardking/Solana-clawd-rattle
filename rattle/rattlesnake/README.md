@@ -15,6 +15,9 @@ written from).
 | [`vm/specs/`](vm/specs) | The AnTT specification (`Spec.antt`), its tests (`Tests.antt`) and `Lib.antt`. |
 | [`vm/proofs/`](vm/proofs) | 13 `.antt` proof files: `Lib`, `Invariants`, `Loops`, `Reading`, `Memory`, `Calls`, `Fast`, `Syscalls`, `Sha`, `Search`, `Order`, `Bulk`, `Lists`. |
 | [`runner/`](runner) | The command-line runner around the VM: ELF loader (`src/elf.rt`) and test-case reader (`src/main.rt`). |
+| [`agave/`](agave) | The Agave 4.3.2 reference harness (`agave-run`): runs one test case under Agave's own sBPF interpreter or JIT. A Rust crate, **not built here** (see below). |
+| [`difftest/`](difftest) | The differential test drivers and case generators comparing the proved VM against Agave's interpreter and JIT. Rust generators plus shell/Python drivers, **not built here**. |
+| [`bench/`](bench) | The throughput benchmark drivers (M CU/s) over lean-svm-produced ELFs and micro-benchmarks. Shell/Python, run only against a built runner. |
 
 Together these are 16 `.antt` files (3 in `specs/`, 13 in `proofs/`) and 3 `.rt` files.
 Each folder also keeps its upstream `README.md`.
@@ -31,13 +34,24 @@ Each folder also keeps its upstream `README.md`.
 - Upstream describes itself as a research project that has not been audited and is not meant
   to run in production. The same applies here.
 
-## Deferred
+## Vendored but not built: `agave/`, `difftest/`, `bench/`
 
-Upstream's `agave/` (the Agave 4.3.2 harness) and `difftest/` (case generators and
-differential tests), plus `bench/`, are not included. `agave/` and `difftest/` are Rust
-crates that use edition 2024 (Rust 1.97 or later) and link Agave 4.3.2 and solana-sbpf 0.32.
-They are left for a follow-up PR. Until then, the differential results in upstream's README
-(0 differences against Agave 4.3.2) are upstream's own and have not been reproduced here.
+These three trees are vendored byte-identical to upstream `e1e64da`, with no edits, but
+nothing in them has been built or run here. `agave/` and `difftest/` are Rust crates that
+use edition 2024 (Rust 1.97 or later), need `cargo fetch` network access, and link
+Agave 4.3.2 and solana-sbpf (0.23 for `agave/`, 0.32 for the `difftest/` generator).
+Building them, and running any differential test, is Mac / big-runner work. Until that
+happens, the differential results in upstream's README (0 differences against
+Agave 4.3.2 in millions of runs) are upstream's own claims and have not been reproduced
+here.
+
+The vendored scripts also keep their upstream path assumptions. References to `../agave`
+and `../difftest` still resolve (they are siblings under `rattle/rattlesnake/`), but the
+`../bazel-bin/runner/runner` path in `bench/bench.sh`, `bench/lean-check.sh` and
+`bench/micro.sh` resolves to `rattle/rattlesnake/bazel-bin` in this tree instead of
+`rattle/bazel-bin` (`micro.sh` accepts a `RUNNER` environment override), and `bench/`
+expects a lean-svm checkout at `../../lean-svm` by default. Adjusting those paths is a
+follow-up; the vendored copies are deliberately left byte-identical.
 
 ## Building
 
