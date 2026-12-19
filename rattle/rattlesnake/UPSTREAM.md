@@ -5,7 +5,7 @@ This directory vendors part of [BastianMIllan/rattlesnake](https://github.com/Ba
 - Upstream repository: https://github.com/BastianMIllan/rattlesnake
 - Upstream commit: `e1e64daaab56727fb781c96eefd8a75c8b6f721a`
 - License: Apache-2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE), copied unchanged from upstream)
-- Vendored paths: `vm/` and `runner/`
+- Vendored paths: `vm/`, `runner/`, `bench/`, `difftest/` and `agave/`
 
 ## Local edits
 
@@ -37,5 +37,9 @@ The vendored `vm/README.md` and `runner/README.md` still show the upstream label
 `//vm:vm`, `//vm:vm.tests` and `//runner:runner`. In this workspace they are
 `//rattlesnake/vm:vm`, `//rattlesnake/vm:vm.tests` and `//rattlesnake/runner:runner`.
 
-Not vendored: `agave/`, `difftest/`, `bench/`, and the upstream root files
+`bench/`, `difftest/` and `agave/` contain no `BUILD.bazel` files and were vendored
+byte-identical with no edits at all, so the two `BUILD.bazel` files above remain the only
+local edits in the vendored tree.
+
+Not vendored: the upstream root files
 (`MODULE.bazel`, `.bazelrc`, `.bazelversion`, `.gitattributes`, `.gitignore`, `README.md`, `.github/`).
